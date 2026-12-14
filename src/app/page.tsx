@@ -1,10 +1,25 @@
-export default function HomePage() {
+import { SiteHeader } from "@/components/site-header";
+import { SiteFooter } from "@/components/site-footer";
+import { Hero } from "@/components/sections/hero";
+import { StackMarquee } from "@/components/sections/stack-marquee";
+import { Stats } from "@/components/sections/stats";
+import { Projects } from "@/components/sections/projects";
+import { Posts } from "@/components/sections/posts";
+import { Contact } from "@/components/sections/contact";
+
+export default function Home() {
   return (
-    <main className="mx-auto flex min-h-dvh max-w-2xl flex-col justify-center gap-4 px-6">
-      <h1 className="text-3xl font-bold">پاشاقمی</h1>
-      <p className="text-muted">
-        سایت در حال ساخت است. به‌زودی محتوا اینجا منتشر می‌شود.
-      </p>
-    </main>
+    <>
+      <SiteHeader />
+      <main id="main">
+        <Hero />
+        <StackMarquee />
+        <Stats />
+        <Projects />
+        <Posts />
+        <Contact />
+      </main>
+      <SiteFooter />
+    </>
   );
 }
