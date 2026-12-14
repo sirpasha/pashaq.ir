@@ -6,7 +6,7 @@ import type { SiteData } from "@/lib/types";
 import { PostsEditor } from "./posts-editor";
 import { SocialsEditor } from "./socials-editor";
 import { ProjectsEditor } from "./projects-editor";
-import { ListEditor } from "./list-editor";
+import { ListEditor, type ListRow } from "./list-editor";
 import { SettingsEditor } from "./settings-editor";
 
 const TABS = [
@@ -29,6 +29,13 @@ export function Dashboard({ data }: { data: SiteData }) {
     router.push("/login");
     router.refresh();
   }
+
+  const statRows = data.stats as unknown as ListRow[];
+  const roleRows = data.roles.map((text, index) => ({
+    text,
+    sort_order: index,
+    published: true,
+  })) as unknown as ListRow[];
 
   return (
     <div className="mx-auto max-w-5xl px-5 py-8">
@@ -79,7 +86,7 @@ export function Dashboard({ data }: { data: SiteData }) {
         {tab === "stats" ? (
           <ListEditor
             table="stats"
-            initial={data.stats}
+            initial={statRows}
             columns={[
               { key: "value", label: "عدد", kind: "number" },
               { key: "suffix", label: "پسوند" },
@@ -88,11 +95,7 @@ export function Dashboard({ data }: { data: SiteData }) {
           />
         ) : null}
         {tab === "roles" ? (
-          <ListEditor
-            table="roles"
-            initial={data.roles.map((text, index) => ({ text, sort_order: index, published: true }))}
-            columns={[{ key: "text", label: "متن" }]}
-          />
+          <ListEditor table="roles" initial={roleRows} columns={[{ key: "text", label: "متن" }]} />
         ) : null}
         {tab === "settings" ? (
           <SettingsEditor profile={data.profile} hero={data.hero} stack={data.stack} />
