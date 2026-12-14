@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>پاشا قمی</title>
+<meta name="description" content="پاشا قمی — توسعه‌دهنده فول‌استک و مدیر سیستم" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;800&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#0b0d12;
+    --card:#12151d;
+    --line:#1f2430;
+    --text:#e8eaf0;
+    --muted:#8b93a7;
+    --accent:#5b8cff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:'Vazirmatn',system-ui,-apple-system,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:24px;
+    line-height:1.9;
+    background-image:radial-gradient(circle at 80% 0%,rgba(91,140,255,.14),transparent 45%),radial-gradient(circle at 0% 100%,rgba(91,140,255,.08),transparent 40%);
+  }
+  .wrap{width:100%;max-width:640px}
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:20px;
+    padding:40px 32px;
+  }
+  .avatar{
+    width:76px;height:76px;border-radius:50%;
+    background:linear-gradient(135deg,#5b8cff,#8b5bff);
+    display:flex;align-items:center;justify-content:center;
+    font-size:30px;font-weight:800;color:#fff;margin-bottom:22px;
+  }
+  h1{font-size:30px;font-weight:800;letter-spacing:-.5px;margin-bottom:6px}
+  .role{color:var(--accent);font-size:15px;font-weight:600;margin-bottom:20px}
+  p.bio{color:var(--muted);font-size:15px;margin-bottom:28px}
+  .links{display:flex;flex-wrap:wrap;gap:10px}
+  .links a{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:10px 18px;border-radius:12px;
+    border:1px solid var(--line);
+    color:var(--text);text-decoration:none;font-size:14px;
+    transition:.2s;
+  }
+  .links a:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+  footer{margin-top:28px;color:#5a6172;font-size:12.5px;text-align:center}
+  @media(max-width:480px){.card{padding:28px 20px}h1{font-size:24px}}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <div class="avatar">پ</div>
+      <h1>پاشا قمی</h1>
+      <div class="role">توسعه‌دهنده فول‌استک · مدیر سیستم</div>
+      <p class="bio">
+        از سال ۱۳۸۹ در حال ساختن محصولات وب و زیرساخت‌های شبکه‌ام.
+        اینجا خانهٔ من روی اینترنت است.
+      </p>
+      <div class="links">
+        <a href="https://github.com/sirpasha" target="_blank" rel="noopener">گیت‌هاب</a>
+        <a href="https://twitter.com/PashaGhomi" target="_blank" rel="noopener">توییتر</a>
+        <a href="mailto:pasha.ghomi66@gmail.com">ایمیل</a>
+      </div>
+    </div>
+    <footer>© ۱۴۰۵ پاشا قمی</footer>
+  </div>
+</body>
+</html>
