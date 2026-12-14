@@ -1,7 +1,7 @@
-import { profile } from "@/lib/content";
+import type { Profile } from "@/lib/types";
 import { Reveal } from "@/components/ui/reveal";
 
-export function Contact() {
+export function Contact({ profile }: { profile: Profile }) {
   return (
     <section id="contact" className="scroll-mt-20">
       <div className="mx-auto max-w-6xl px-5 py-24">
@@ -16,8 +16,8 @@ export function Contact() {
               چیزی برای ساختن داری؟
             </h2>
             <p className="relative mx-auto mt-3 max-w-xl text-sm leading-7 text-muted sm:text-base">
-              اگر روی محصولی با هوش مصنوعی کار می‌کنی و دنبال کسی هستی که از
-              لایهٔ مدل تا رابط کاربری را بفهمد، بنویس.
+              اگر روی محصولی با هوش مصنوعی کار می‌کنی و دنبال کسی هستی که از لایهٔ مدل تا رابط
+              کاربری را بفهمد، بنویس.
             </p>
 
             <a

@@ -16,5 +16,8 @@
   ],
   "observability": {
     "enabled": true
+  },
+  "vars": {
+    "SUPABASE_URL": "https://jjantfgtkqmnwbwneycw.supabase.co"
   }
 }

@@ -1,15 +1,22 @@
-import { profile, socials } from "@/lib/content";
+import type { HeroCopy, Profile, Social } from "@/lib/types";
 import { Reveal } from "@/components/ui/reveal";
 import { Typewriter } from "@/components/ui/typewriter";
 import { SocialIcon } from "@/components/ui/social-icon";
 
-export function Hero() {
+export function Hero({
+  profile,
+  hero,
+  roles,
+  socials,
+}: {
+  profile: Profile;
+  hero: HeroCopy;
+  roles: string[];
+  socials: Social[];
+}) {
   return (
     <section className="relative overflow-hidden border-b border-border/60">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 grid-bg opacity-70"
-      />
+      <div aria-hidden className="pointer-events-none absolute inset-0 grid-bg opacity-70" />
       <div
         aria-hidden
         className="pointer-events-none absolute -top-52 start-[15%] h-[34rem] w-[34rem] rounded-full bg-accent/25 blur-[130px] animate-aurora"
@@ -26,7 +33,7 @@ export function Hero() {
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75" />
               <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-accent" />
             </span>
-            در دسترس برای همکاری
+            {hero.badge}
           </span>
         </Reveal>
 
@@ -39,17 +46,12 @@ export function Hero() {
         <Reveal delay={140}>
           <p className="mt-4 flex min-h-[2.5rem] flex-wrap items-center gap-x-2 text-xl font-medium text-muted sm:text-2xl">
             <span>می‌سازم:</span>
-            <Typewriter
-              words={profile.roles}
-              className="text-gradient font-semibold"
-            />
+            <Typewriter words={roles} className="text-gradient font-semibold" />
           </p>
         </Reveal>
 
         <Reveal delay={200}>
-          <p className="mt-6 max-w-2xl text-base leading-8 text-muted sm:text-lg">
-            {profile.bio}
-          </p>
+          <p className="mt-6 max-w-2xl text-base leading-8 text-muted sm:text-lg">{profile.bio}</p>
         </Reveal>
 
         <Reveal delay={260}>
@@ -58,14 +60,14 @@ export function Hero() {
               href="#projects"
               className="inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-transform hover:-translate-y-0.5"
             >
-              دیدن کارها
+              {hero.ctaPrimary}
               <span aria-hidden>←</span>
             </a>
             <a
               href="#contact"
               className="inline-flex items-center gap-2 rounded-xl border border-border px-5 py-2.5 text-sm font-medium transition-colors hover:bg-surface-raised"
             >
-              شروع گفتگو
+              {hero.ctaSecondary}
             </a>
           </div>
         </Reveal>

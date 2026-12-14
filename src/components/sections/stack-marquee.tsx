@@ -1,6 +1,4 @@
-import { stack } from "@/lib/content";
-
-export function StackMarquee() {
+export function StackMarquee({ stack }: { stack: string[] }) {
   const items = [...stack, ...stack];
 
   return (

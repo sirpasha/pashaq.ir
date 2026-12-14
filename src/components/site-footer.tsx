@@ -1,7 +1,7 @@
-import { socials } from "@/lib/content";
+import type { Social } from "@/lib/types";
 import { SocialIcon } from "@/components/ui/social-icon";
 
-export function SiteFooter() {
+export function SiteFooter({ socials }: { socials: Social[] }) {
   return (
     <footer className="border-t border-border/60">
       <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-5 py-8 sm:flex-row">
